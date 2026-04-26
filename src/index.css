@@ -1,0 +1,150 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-display: "Outfit", system-ui, -apple-system, sans-serif;
+  
+  --color-primary-50: #f0f9ff;
+  --color-primary-100: #e0f2fe;
+  --color-primary-200: #bae6fd;
+  --color-primary-300: #7dd3fc;
+  --color-primary-400: #38bdf8;
+  --color-primary-500: #0ea5e9;
+  --color-primary-600: #0284c7;
+  --color-primary-700: #0369a1;
+  --color-primary-800: #075985;
+  --color-primary-900: #0c4a6e;
+  --color-primary-950: #082f49;
+
+  --radius-xs: 0.125rem;
+  --radius-sm: 0.25rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+  --radius-2xl: 1rem;
+}
+
+:root {
+  --background: #f8fafc;
+  --foreground: #0f172a;
+  --studio-bg: #f8fafc;
+  --panel-bg: #ffffff;
+  --panel-border: #e2e8f0;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --accent-surface: #f1f5f9;
+}
+
+body.dark {
+  --background: #020617;
+  --foreground: #f8fafc;
+  --studio-bg: #020617;
+  --panel-bg: #0f172a;
+  --panel-border: #1e293b;
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --accent-surface: #1e293b;
+}
+
+@layer base {
+  * {
+    border-color: var(--panel-border);
+  }
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+}
+
+@media print {
+  @page {
+    margin: 0;
+    size: auto;
+  }
+
+  /* 1. Hide everything in the body by default */
+  body * {
+    visibility: hidden !important;
+  }
+
+  /* 2. Hide known UI elements completely using display: none */
+  .no-print, 
+  [class*="no-print"],
+  header, 
+  aside,
+  nav,
+  [role="navigation"],
+  [class*="Panel"],
+  [class*="Toolbar"] {
+    display: none !important;
+  }
+
+  /* 3. Make ONLY the resume page and its specific contents visible */
+  .resume-page,
+  .resume-page * {
+    visibility: visible !important;
+  }
+
+  /* 4. Reset containers so they don't affect layout but keep them visible for the resume to show */
+  html, body, #root, main, #resume-scale-wrapper {
+    visibility: visible !important;
+    background: white !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    height: auto !important;
+    width: auto !important;
+    transform: none !important;
+    box-shadow: none !important;
+    border: none !important;
+    display: block !important;
+  }
+
+  /* 5. Force the resume to the absolute top-left of the print sheet */
+  .resume-page {
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    margin: 0 !important;
+    padding-top: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Disable any browser-added margins or headers/footers */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+
+/* Global Scrollbar Hiding */
+* {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE/Edge */
+}
+
+::-webkit-scrollbar {
+  display: none; /* Chrome/Safari/Brave */
+  width: 0;
+  height: 0;
+}
+
+/* Base scrollbar reset for specific containers if needed (though we want them hidden) */
+*::-webkit-scrollbar {
+  display: none !important;
+}
+/* Preview Mode Styles */
+.preview-mode .no-print {
+  display: none !important;
+}
+
+.preview-mode aside {
+  width: 0 !important;
+  border: none !important;
+}
